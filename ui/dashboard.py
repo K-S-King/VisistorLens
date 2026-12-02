@@ -1,9 +1,6 @@
 import tkinter as tk
 
 
-
-
-
 class Dashboard:
 
     def __init__(self, stats_service):
@@ -36,7 +33,9 @@ class Dashboard:
 
     def load_stats(self):
 
-        total_visits = self.stats_service.get_total_visits()
+        total_visits = (
+            self.stats_service.get_total_visits()
+        )
 
         self.total_visits_label.config(
             text=f"Total Visits: {total_visits}"

@@ -6,21 +6,22 @@ Page Name
 Visitor IP
 Visit Time
 """
-
 import sqlite3
+
 
 class DatabaseManager:
 
     def __init__(self):
+
         self.connection = sqlite3.connect(
             "data/visitorlens.db",
             check_same_thread=False
         )
+
         self.cursor = self.connection.cursor()
 
-
-
     def create_tables(self):
+
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS visits(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,9 +30,8 @@ class DatabaseManager:
                 visit_time TEXT
             )
         """)
+
         self.connection.commit()
-
-
 
     def add_visit(self, visit):
 
@@ -57,13 +57,14 @@ class DatabaseManager:
         self.cursor.execute("""
             SELECT * FROM visits
         """)
+
         return self.cursor.fetchall()
 
-
-
     def get_total_visits(self):
+
         self.cursor.execute("""
             SELECT COUNT(*)
             FROM visits
         """)
+
         return self.cursor.fetchone()[0]

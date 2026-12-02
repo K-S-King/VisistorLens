@@ -23,10 +23,3 @@ class StatsService:
     def get_all_visits(self):
 
         return self.database_manager.get_all_visits()
-
-
-
-
-    def get_unique_visits(self):
-
-        return self.database_manager.get_unique_visit()
