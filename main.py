@@ -16,6 +16,25 @@ db = DatabaseManager()
 db.create_tables()
 stats = StatsService(db)
 dashboard = Dashboard(stats)
+
+print(
+    "Projects:",
+    stats.get_page_visits(
+        "Projects"
+    )
+)
+print(
+    "Resume:",
+    stats.get_page_visits(
+        "Resume"
+    )
+)
+print(
+    "Contact:",
+    stats.get_page_visits(
+        "Contact"
+    )
+)
 dashboard.start()
 
 

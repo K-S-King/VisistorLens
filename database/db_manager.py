@@ -66,5 +66,15 @@ class DatabaseManager:
             SELECT COUNT(*)
             FROM visits
         """)
+        return self.cursor.fetchone()[0]
+    def get_page_visits(self, page_name):
+
+        self.cursor.execute("""
+            SELECT COUNT(*)
+            FROM visits
+            WHERE page_name = ?
+        """, (page_name,))
 
         return self.cursor.fetchone()[0]
+
+        # return self.cursor.fetchone()[0]

@@ -23,3 +23,10 @@ class StatsService:
     def get_all_visits(self):
 
         return self.database_manager.get_all_visits()
+
+    def get_page_visits(self, page_name):
+
+        return self.database_manager.get_page_visits(
+            page_name
+        )
+        # stats.get_page_visits("Projects")
