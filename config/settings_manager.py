@@ -3,19 +3,26 @@ SettingsManager
 ---------------
 Loads and saves user settings in settings.json (project root),
 so they are kept after the dashboard is closed.
+
+The API URL default comes from the .env file (VISITORLENS_API_URL).
+A value saved from the Settings tab takes priority over it.
 """
 import json
 import os
+
+from dotenv import load_dotenv
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETTINGS_PATH = os.path.join(BASE_DIR, "settings.json")
 
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
 
 DEFAULT_SETTINGS = {
     "email": "",
     "portfolio_url": "",
-    "api_url": "https://visistorlens-2.onrender.com",
+    "api_url": os.getenv("VISITORLENS_API_URL", ""),
     "tracked_pages": ["Projects", "Resume", "Contact"],
 
     # Account that sends the report (Gmail needs an App Password)

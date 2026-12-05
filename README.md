@@ -59,8 +59,13 @@ VisitorLens/
 
 ```
 python -m pip install -r requirements.txt
+copy .env.example .env
 python main.py
 ```
+
+Open `.env` and set `VISITORLENS_API_URL` to your API on Render, e.g.
+`https://visistorlens-2.onrender.com`. The dashboard uses it until you save
+a different API URL in the Settings tab.
 
 Tkinter, sqlite3, smtplib and urllib come with Python, so only Flask and
 gunicorn need to be installed.
@@ -82,6 +87,13 @@ Leave API URL empty to read the local `data/visitorlens.db` directly.
 | `GET /stats?pages=Projects,Resume,Contact` | Summary statistics (JSON) |
 | `GET /recent?limit=10` | Latest visits (JSON) |
 | `GET /health` | Health check for UptimeRobot |
+
+## Single-page websites
+
+The scripts from the generator run once, when the browser loads the page.
+If a website switches pages without reloading (it fetches the next page and
+swaps the content in), call the tracking `fetch` again every time the page
+changes, from the code that does the switch.
 
 ## Email reports
 

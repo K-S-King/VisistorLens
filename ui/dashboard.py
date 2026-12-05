@@ -530,7 +530,17 @@ class Dashboard:
                 anchor="w"
             ).pack(fill="x", padx=16, pady=(0, 6))
 
-        tk.Frame(steps, bg=CARD, height=8).pack()
+        tk.Label(
+            steps,
+            text=(
+                "If your site changes pages without reloading (a single-page app), "
+                "run the fetch line again each time the page changes."
+            ),
+            bg=CARD,
+            fg=MUTED,
+            font=(FONT, 9),
+            anchor="w"
+        ).pack(fill="x", padx=16, pady=(4, 14))
 
         self.update_script_pages()
 
@@ -636,6 +646,11 @@ class Dashboard:
             actions, text="Save Settings", style="Primary.TButton", command=self.save_settings
         ).pack(side="left")
 
+        self.send_now_button = ttk.Button(
+            actions, text="Send Report Now", command=self.send_report_now
+        )
+        self.send_now_button.pack(side="left", padx=(10, 0))
+
         self.settings_message = tk.Label(actions, text="", bg=BG, fg=SUCCESS)
         self.settings_message.pack(side="left", padx=12)
 
@@ -672,7 +687,7 @@ class Dashboard:
         email = values["email"]
         if email and ("@" not in email or "." not in email.split("@")[-1]):
             messagebox.showerror("VisitorLens", "Please enter a valid report email.")
-            return
+            return False
 
         self.settings.update(**values)
 
@@ -684,6 +699,7 @@ class Dashboard:
         self.settings_message.config(text="Settings saved")
         self.root.after(2500, lambda: self.settings_message.config(text=""))
         self.refresh()
+        return True
 
     # ------------------------------------------------------------------
     # Background work
@@ -761,15 +777,23 @@ class Dashboard:
         self.set_status("Building report...")
         self.run_in_background("report", lambda: ("preview", self.report_service.build_report()))
 
+    def send_report_now(self):
+
+        # Save first so the email typed in the form is the one used.
+        if self.save_settings():
+            self.send_report()
+
     def send_report(self):
 
         self.report_button.state(["disabled"])
+        self.send_now_button.state(["disabled"])
         self.set_status("Sending report...")
         self.run_in_background("report", lambda: ("sent", self.report_service.send_report()))
 
     def on_report_sent(self, ok, value):
 
         self.report_button.state(["!disabled"])
+        self.send_now_button.state(["!disabled"])
 
         if not ok:
             self.set_status("Report failed", "#FCA5A5")
