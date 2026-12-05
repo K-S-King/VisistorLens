@@ -125,3 +125,8 @@ htmlcov/
 # uploads/
 # screenshots/
 # exports/
+# =========================
+# VisitorLens settings
+# (holds the Gmail app password)
+# =========================
+settings.json
