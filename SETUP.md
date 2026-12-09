@@ -93,6 +93,8 @@ Use your own Render address if you deploy your own API
 ([step 9](#9-deploy-the-api-on-render)). `.env` is listed in `.gitignore`, so
 it is never pushed to GitHub.
 
+NOTE: Keep your Render run command: gunicorn api.server:app
+
 ## 5. Start the dashboard
 
 ```
